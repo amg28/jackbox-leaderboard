@@ -33,7 +33,7 @@ export function AppHeader({
             width: { xs: 50, md: 66 },
             height: { xs: 50, md: 66 },
             objectFit: "contain",
-            borderRadius: 1.5,
+            borderRadius: "10px",
             bgcolor: theme.appColors.logoBackground,
             p: 0.6,
             boxShadow: theme.appColors.logoShadow,
@@ -45,7 +45,7 @@ export function AppHeader({
             variant="h4"
             sx={(theme) => ({
               color: theme.appColors.title,
-              textShadow: "0 2px 10px rgba(0, 0, 0, 0.25)",
+              textShadow: theme.palette.mode === "light" ? "none" : "0 2px 10px rgba(0, 0, 0, 0.45)",
             })}
           >
             Jackbox Leaderboard
@@ -59,7 +59,7 @@ export function AppHeader({
       <Stack direction="row" spacing={1} flexWrap="wrap" alignItems="center">
         <Button
           size="small"
-          color="success"
+          color="primary"
           variant="contained"
           startIcon={<CelebrationIcon />}
           onClick={onCelebrateWinner}
@@ -69,6 +69,7 @@ export function AppHeader({
             borderRadius: theme.appColors.topButtonRadius,
             bgcolor: theme.appColors.celebrateButtonBackground,
             boxShadow: theme.appColors.topButtonShadow,
+            color: theme.palette.primary.contrastText,
             "&:hover": {
               bgcolor: theme.appColors.celebrateButtonHoverBackground,
             },
@@ -99,16 +100,19 @@ export function AppHeader({
         </Button>
 
         <Button
-          color="error"
-          variant="contained"
+          variant="outlined"
           onClick={onClearAllData}
           sx={(theme) => ({
             minHeight: theme.appColors.controlHeight,
             borderRadius: theme.appColors.topButtonRadius,
-            bgcolor: theme.appColors.clearButtonBackground,
+            color: theme.appColors.resetButtonText,
+            borderColor: theme.appColors.resetButtonBorder,
+            bgcolor: theme.appColors.resetButtonBackground,
             boxShadow: theme.appColors.topButtonShadow,
+            backdropFilter: "blur(4px)",
             "&:hover": {
-              bgcolor: theme.appColors.clearButtonHoverBackground,
+              borderColor: theme.appColors.resetButtonHoverBorder,
+              bgcolor: theme.appColors.resetButtonHoverBackground,
             },
           })}
         >

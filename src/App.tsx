@@ -1,5 +1,7 @@
+import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
+import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
 import { useEffect, useMemo, useState } from "react";
-import { Box, Stack } from "@mui/material";
+import { Box, Fab, Stack, Tooltip } from "@mui/material";
 import {
   INITIAL_PLAYERS,
   STORAGE_KEY_HISTORY,
@@ -12,6 +14,12 @@ import { RecentPointsCard } from "./features/leaderboard/components/RecentPoints
 import { WinnerDialog } from "./features/leaderboard/components/WinnerDialog";
 import { appContainerSx, appShellSx, leaderboardGridSx } from "./features/leaderboard/styles";
 import type { HistoryEntry, Player } from "./features/leaderboard/types";
+import type { ThemeMode } from "./theme/appTheme";
+
+type AppProps = {
+  themeMode: ThemeMode;
+  onToggleTheme: () => void;
+};
 
 function readStoredPlayers(): Player[] {
   try {
@@ -31,10 +39,11 @@ function readStoredHistory(): HistoryEntry[] {
   }
 }
 
-function App() {
+function App({ themeMode, onToggleTheme }: AppProps) {
   const [players, setPlayers] = useState<Player[]>(readStoredPlayers);
   const [history, setHistory] = useState<HistoryEntry[]>(readStoredHistory);
   const [newPlayerName, setNewPlayerName] = useState("");
+  const [selectedPlayerId, setSelectedPlayerId] = useState<number | null>(null);
   const [prizeOpen, setPrizeOpen] = useState(false);
   const [isCelebrating, setIsCelebrating] = useState(false);
   const [celebrationRun, setCelebrationRun] = useState(0);
@@ -62,20 +71,21 @@ function App() {
 
   const winner = sortedPlayers[0];
 
-  const addPoints = (id: number, points: number) => {
+  const addPoints = (id: number, delta: number) => {
     const player = players.find((current) => current.id === id);
+    if (!player) return;
 
-    setPlayers((prev) =>
-      prev.map((current) =>
-        current.id === id ? { ...current, score: current.score + points } : current
-      )
-    );
+    const nextScore = Math.max(0, player.score + delta);
+    const appliedDelta = nextScore - player.score;
+    if (appliedDelta === 0) return;
+
+    setPlayers((prev) => prev.map((current) => (current.id === id ? { ...current, score: nextScore } : current)));
 
     setHistory((prev) => [
       {
         id: Date.now() + Math.floor(Math.random() * 1000),
-        playerName: player?.name ?? "Unknown",
-        points,
+        playerName: player.name,
+        points: appliedDelta,
         timestamp: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
@@ -89,7 +99,9 @@ function App() {
     const name = newPlayerName.trim();
     if (!name) return;
 
-    setPlayers((prev) => [...prev, { id: Date.now(), name, score: 0 }]);
+    const id = Date.now();
+    setPlayers((prev) => [...prev, { id, name, score: 0 }]);
+    setSelectedPlayerId(id);
     setNewPlayerName("");
   };
 
@@ -101,6 +113,7 @@ function App() {
 
   const removePlayer = (id: number) => {
     setPlayers((prev) => prev.filter((player) => player.id !== id));
+    setSelectedPlayerId((prev) => (prev === id ? null : prev));
   };
 
   const resetScores = () => {
@@ -113,6 +126,7 @@ function App() {
     localStorage.removeItem(STORAGE_KEY_HISTORY);
     setPlayers(INITIAL_PLAYERS);
     setHistory([]);
+    setSelectedPlayerId(null);
   };
 
   const celebrateWinner = () => {
@@ -135,12 +149,14 @@ function App() {
         <Box sx={leaderboardGridSx}>
           <PlayersCard
             players={players}
+            selectedPlayerId={selectedPlayerId}
             newPlayerName={newPlayerName}
             onNewPlayerNameChange={setNewPlayerName}
             onAddPlayer={addPlayer}
             onUpdatePlayerName={updatePlayerName}
             onAddPoints={addPoints}
             onRemovePlayer={removePlayer}
+            onSelectPlayer={setSelectedPlayerId}
           />
 
           <Stack spacing={3}>
@@ -157,6 +173,27 @@ function App() {
           winner={winner}
         />
       </Box>
+      <Tooltip title={themeMode === "dark" ? "Switch to light theme" : "Switch to dark theme"} placement="right">
+        <Fab
+          aria-label={themeMode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          onClick={onToggleTheme}
+          size="medium"
+          sx={(theme) => ({
+            position: "fixed",
+            left: { xs: 16, md: 24 },
+            bottom: { xs: 16, md: 24 },
+            zIndex: theme.zIndex.tooltip,
+            bgcolor: theme.appColors.celebrateButtonBackground,
+            color: theme.palette.primary.contrastText,
+            boxShadow: theme.appColors.topButtonShadow,
+            "&:hover": {
+              bgcolor: theme.appColors.celebrateButtonHoverBackground,
+            },
+          })}
+        >
+          {themeMode === "dark" ? <LightModeRoundedIcon /> : <DarkModeRoundedIcon />}
+        </Fab>
+      </Tooltip>
     </Box>
   );
 }

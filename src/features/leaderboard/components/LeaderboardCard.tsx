@@ -18,10 +18,17 @@ function getRankIcon(index: number) {
 }
 
 function getLeaderboardRowColor(theme: Theme, index: number) {
-  if (index === 0) return theme.appColors.leaderboardGold;
-  if (index === 1) return theme.appColors.leaderboardSilver;
-  if (index === 2) return theme.appColors.leaderboardBronze;
+  if (index === 0) return theme.appColors.leaderboardFirstBackground;
+  if (index === 1) return theme.appColors.leaderboardSecondBackground;
+  if (index === 2) return theme.appColors.leaderboardThirdBackground;
   return theme.appColors.leaderboardDefault;
+}
+
+function getRankColor(theme: Theme, index: number) {
+  if (index === 0) return theme.appColors.leaderboardFirstText;
+  if (index === 1) return theme.appColors.leaderboardSecondText;
+  if (index === 2) return theme.appColors.leaderboardThirdText;
+  return theme.palette.text.secondary;
 }
 
 export function LeaderboardCard({ sortedPlayers }: LeaderboardCardProps) {
@@ -45,9 +52,16 @@ export function LeaderboardCard({ sortedPlayers }: LeaderboardCardProps) {
                 alignItems: "center",
                 justifyContent: "space-between",
                 p: 1.5,
-                borderRadius: 2.5,
-                bgcolor: getLeaderboardRowColor(theme, index),
+                borderRadius: "16px",
+                background: getLeaderboardRowColor(theme, index),
                 border: `1px solid ${theme.appColors.leaderboardRowBorder}`,
+                borderLeft: `4px solid ${theme.appColors.pointPrimaryBackground}`,
+                boxShadow: index === 0 ? `inset 0 0 0 1px ${theme.appColors.leaderboardFirstOutline}` : "none",
+                transition: "background-color 150ms ease, transform 150ms ease",
+                "&:hover": {
+                  bgcolor: theme.appColors.leaderboardRowHover,
+                  transform: "translateY(-1px)",
+                },
               })}
             >
               <Stack direction="row" spacing={1.2} alignItems="center">
@@ -60,18 +74,24 @@ export function LeaderboardCard({ sortedPlayers }: LeaderboardCardProps) {
                     display: "grid",
                     placeItems: "center",
                     border: `1px solid ${theme.appColors.leaderboardRankIconBorder}`,
+                    color: getRankColor(theme, index),
                   })}
                 >
                   {getRankIcon(index)}
                 </Box>
                 <Box>
-                  <Typography fontWeight={600}>{player.name}</Typography>
+                  <Typography fontWeight={600} color="text.primary">
+                    {player.name}
+                  </Typography>
                   <Typography variant="caption" color="text.secondary">
                     Rank {index + 1}
                   </Typography>
                 </Box>
               </Stack>
-              <Typography variant="h6" sx={{ fontWeight: 700 }}>
+              <Typography
+                variant="h6"
+                sx={(theme) => ({ fontWeight: 700, color: getRankColor(theme, index) })}
+              >
                 {player.score}
               </Typography>
             </Box>

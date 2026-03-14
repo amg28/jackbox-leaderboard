@@ -1,75 +1,48 @@
-# React + TypeScript + Vite
+# Jackbox Leaderboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Free and easy score tracking for Jackbox sessions, so you can quickly keep leaderboard standings and give points to friends during game night.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add, rename, and remove players
+- Award and remove points with compact score controls (`+5`, `+3`, `+1`, `-1`, `-3`, `-5`)
+- Live leaderboard with top-rank highlighting
+- Recent points history panel (scrollable with a compact 3-row viewport)
+- Winner celebration popup
+- Auto-save to `localStorage`
+- Dark/light theme switch with a floating button in the bottom-left corner
+
+## Stack
+
+- React 19 + TypeScript
+- Vite 8
+- MUI 7
+
+## Run Locally
+
+Requirements: Node.js 18+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the local URL printed by Vite (usually `http://localhost:5173`).
+
+## Scripts
+
+```bash
+npm run dev      # start local dev server
+npm run build    # type-check + production build
+npm run preview  # preview production build locally
+npm run lint     # run ESLint
+```
 
 ## React Compiler
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+React Compiler is enabled in this project through Vite using:
 
-Note: This will impact Vite dev & build performances.
+- `@vitejs/plugin-react` `reactCompilerPreset`
+- `@rolldown/plugin-babel`
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Configured in `vite.config.ts`.

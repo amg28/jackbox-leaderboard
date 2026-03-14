@@ -10,17 +10,26 @@ export const appShellSx: SxProps<Theme> = (theme) => ({
     position: "absolute",
     inset: 0,
     zIndex: -2,
-    backgroundImage: `linear-gradient(140deg, ${theme.appColors.pageOverlayStart} 0%, ${theme.appColors.pageOverlayMid} 52%, ${theme.appColors.pageOverlayEnd} 100%), url("/bg.png")`,
+    backgroundImage:
+      theme.palette.mode === "light"
+        ? `linear-gradient(135deg, ${theme.appColors.pageOverlayStart} 0%, ${theme.appColors.pageOverlayEnd} 100%), url("${theme.appColors.pageBackgroundImage}")`
+        : `linear-gradient(135deg, ${theme.appColors.pageOverlayStart} 0%, ${theme.appColors.pageOverlayMid} 50%, ${theme.appColors.pageOverlayEnd} 100%), url("${theme.appColors.pageBackgroundImage}")`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
+    backgroundBlendMode: "overlay",
   },
   "&::after": {
     content: '""',
     position: "absolute",
     inset: 0,
     zIndex: -1,
-    background: `radial-gradient(circle at 14% 12%, ${theme.appColors.pageHighlightPrimary}, transparent 34%), radial-gradient(circle at 82% 78%, ${theme.appColors.pageHighlightSecondary}, transparent 40%)`,
+    backgroundImage: `${
+      theme.palette.mode === "light"
+        ? "radial-gradient(circle at center, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 60%), "
+        : "radial-gradient(circle at center, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 60%), "
+    }repeating-linear-gradient(45deg, ${theme.appColors.pageHighlightPrimary} 0 2px, transparent 2px 14px), radial-gradient(circle at 18% 20%, ${theme.appColors.pageHighlightSecondary}, transparent 36%), radial-gradient(circle at 84% 14%, ${theme.appColors.pageHighlightTertiary}, transparent 32%)`,
+    opacity: theme.appColors.pagePatternOpacity,
     pointerEvents: "none",
   },
 });
@@ -37,9 +46,13 @@ export const leaderboardGridSx: SxProps<Theme> = {
 };
 
 export const surfaceCardSx: SxProps<Theme> = (theme) => ({
-  borderRadius: 3,
+  borderRadius: "16px",
   bgcolor: theme.appColors.cardBackground,
-  backdropFilter: "blur(7px)",
+  backgroundImage:
+    theme.palette.mode === "light"
+      ? "none"
+      : `linear-gradient(${theme.appColors.surfaceOverlay}, ${theme.appColors.surfaceOverlay})`,
+  backdropFilter: theme.palette.mode === "light" ? "blur(12px)" : "blur(6px)",
   border: `1px solid ${theme.appColors.cardBorder}`,
   boxShadow: theme.appColors.cardShadow,
 });

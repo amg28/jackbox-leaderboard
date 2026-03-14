@@ -33,9 +33,11 @@ export function WinnerDialog({
           position: "relative",
           overflow: "hidden",
           bgcolor: currentTheme.appColors.modalBackground,
-          color: "white",
+          color: currentTheme.palette.text.primary,
           py: 4,
           px: { xs: 2, sm: 4 },
+          border: `1px solid ${currentTheme.appColors.cardBorder}`,
+          borderRadius: "16px",
         })}
       >
         {isCelebrating && (
@@ -80,7 +82,7 @@ export function WinnerDialog({
             <Box
               sx={(currentTheme) => ({
                 width: "100%",
-                borderRadius: 2,
+                borderRadius: "16px",
                 border: `1px dashed ${currentTheme.appColors.modalFallbackBorder}`,
                 p: 2,
                 bgcolor: currentTheme.appColors.modalFallbackBackground,
@@ -96,7 +98,7 @@ export function WinnerDialog({
               sx={(currentTheme) => ({
                 width: "100%",
                 maxWidth: 420,
-                borderRadius: 2,
+                borderRadius: "16px",
                 border: `2px solid ${currentTheme.appColors.modalPrizeBorder}`,
                 boxShadow: currentTheme.appColors.modalPrizeShadow,
                 animation: `${prizePop} 0.7s ease-out`,
@@ -104,7 +106,17 @@ export function WinnerDialog({
             />
           )}
 
-          <Button variant="contained" onClick={onClose}>
+          <Button
+            variant="contained"
+            onClick={onClose}
+            sx={(theme) => ({
+              bgcolor: theme.appColors.celebrateButtonBackground,
+              color: theme.palette.primary.contrastText,
+              "&:hover": {
+                bgcolor: theme.appColors.celebrateButtonHoverBackground,
+              },
+            })}
+          >
             Nice!
           </Button>
         </Stack>

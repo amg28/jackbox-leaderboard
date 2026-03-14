@@ -14,4 +14,7 @@ export const POINT_OPTIONS: PointOption[] = [
   { label: "+5", value: 5, variant: "contained", color: "primary" },
   { label: "+3", value: 3, variant: "contained", color: "secondary" },
   { label: "+1", value: 1, variant: "outlined", color: "inherit" },
+  { label: "-1", value: -1, variant: "outlined", color: "error" },
+  { label: "-3", value: -3, variant: "contained", color: "error" },
+  { label: "-5", value: -5, variant: "contained", color: "error" },
 ];
